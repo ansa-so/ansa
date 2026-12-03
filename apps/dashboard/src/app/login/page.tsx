@@ -1,7 +1,7 @@
 "use client";
 
 import { Activity, ArrowRight, BarChart3, Globe, Lock, Mail, Zap } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { LogoIcon } from "@/components/logo-icon";
 import { Button } from "@/components/ui/button";
@@ -9,13 +9,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { signIn } from "@/lib/auth-client";
 import { useConfig } from "@/lib/config-context";
+import { getOAuthErrorMessage } from "@/lib/oauth-error";
 
 export default function LoginPage() {
 	const router = useRouter();
 	const { isSelfHosted } = useConfig();
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
-	const [error, setError] = useState("");
+	const searchParams = useSearchParams();
+	const [error, setError] = useState(() => getOAuthErrorMessage(searchParams.get("error")));
 	const [loading, setLoading] = useState(false);
 
 	const handleSubmit = async (e: React.FormEvent) => {
@@ -42,7 +44,11 @@ export default function LoginPage() {
 		// For cloud users, redirect to choose-plan after OAuth (handles both new signups and existing users without a plan)
 		// The authenticated-layout will redirect to dashboard if they already have a plan
 		const callbackPath = isSelfHosted ? "/" : "/choose-plan";
-		await signIn.social({ provider, callbackURL: `${window.location.origin}${callbackPath}` });
+		await signIn.social({
+			provider,
+			callbackURL: `${window.location.origin}${callbackPath}`,
+			errorCallbackURL: `${window.location.origin}/login`,
+		});
 	};
 
 	return (

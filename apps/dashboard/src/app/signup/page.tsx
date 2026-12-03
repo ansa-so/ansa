@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, BarChart3, Check, Globe, Lock, Mail, ShieldCheck, User } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { LogoIcon } from "@/components/logo-icon";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { trackEvent } from "@/lib/analytics";
 import { listAgents } from "@/lib/api";
 import { signIn, signUp } from "@/lib/auth-client";
 import { useConfig } from "@/lib/config-context";
+import { getOAuthErrorMessage } from "@/lib/oauth-error";
 
 export default function SignupPage() {
 	const router = useRouter();
@@ -18,7 +19,8 @@ export default function SignupPage() {
 	const [name, setName] = useState("");
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
-	const [error, setError] = useState("");
+	const searchParams = useSearchParams();
+	const [error, setError] = useState(() => getOAuthErrorMessage(searchParams.get("error")));
 	const [loading, setLoading] = useState(false);
 
 	const handleSubmit = async (e: React.FormEvent) => {
@@ -58,7 +60,11 @@ export default function SignupPage() {
 		// For self-hosted, home page will redirect to onboarding if no agents exist
 		const callbackPath = isSelfHosted ? "/" : "/choose-plan";
 		trackEvent("user_signed_up", { signupMethod: provider });
-		await signIn.social({ provider, callbackURL: `${window.location.origin}${callbackPath}` });
+		await signIn.social({
+			provider,
+			callbackURL: `${window.location.origin}${callbackPath}`,
+			errorCallbackURL: `${window.location.origin}/signup`,
+		});
 	};
 
 	return (
