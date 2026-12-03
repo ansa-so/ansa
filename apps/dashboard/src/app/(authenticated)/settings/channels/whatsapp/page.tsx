@@ -182,8 +182,8 @@ export default function WhatsAppSettingsPage() {
 
 			<div className="flex-1 w-full p-8 mx-auto space-y-8 overflow-y-auto">
 				<HardwareSwitch
-					label="AI replies on WhatsApp"
-					description="When on, your AI agent answers messages sent to your connected WhatsApp numbers from your knowledge base."
+					label="WhatsApp channel"
+					description="When on, messages sent to your connected WhatsApp numbers reach your inbox and your AI agent answers them from your knowledge base. When off, incoming messages are ignored."
 					checked={draft.enabled}
 					onChange={(enabled) => updateDraft({ enabled })}
 				/>

@@ -53,7 +53,7 @@ Open **Settings** → **WhatsApp** → **Channel**.
 
 | Setting | Description |
 |---------|-------------|
-| **AI replies on WhatsApp** | Turns automatic replies on or off for every connected number |
+| **WhatsApp channel** | Turns the channel on or off for every connected number. While it is off, incoming messages are ignored and do not reach your inbox |
 | **Confidence threshold** | A reply scored below this value (0 to 100%) counts as low confidence. Default 70% |
 | **Low confidence action** | What happens to a low-confidence reply |
 
@@ -84,7 +84,7 @@ Click the trash icon on a connected number. The agent stops answering that numbe
 **Messages arrive in Meta but nothing shows in Ansa:**
 - Check that the `messages` webhook field is subscribed
 - Check that the app secret you pasted belongs to the Meta app where the webhook is configured. Reconnect the number to replace it
-- Check that **AI replies on WhatsApp** is turned on
+- Check that **WhatsApp channel** is turned on in the settings
 
 **Connecting fails with a Meta error:**
 - The token has expired or lacks the `whatsapp_business_management` permission
