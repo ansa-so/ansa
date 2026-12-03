@@ -13,6 +13,7 @@ import {
 	Lock,
 	Mail,
 	Send,
+	Smartphone,
 	StickyNote,
 	UserRoundCog,
 	UserRoundPlus,
@@ -244,6 +245,13 @@ export function ComposeArea({
 								<span className="font-mono text-[9px] border border-[#E5E5E5] dark:border-zinc-700 px-1.5 py-0.5 text-[#888] uppercase flex items-center gap-1">
 									<Mail className="w-3 h-3" />
 									Email
+								</span>
+							)}
+
+							{conversation.channel === "whatsapp" && (
+								<span className="font-mono text-[9px] border border-[#E5E5E5] dark:border-zinc-700 px-1.5 py-0.5 text-[#888] uppercase flex items-center gap-1">
+									<Smartphone className="w-3 h-3" />
+									WhatsApp
 								</span>
 							)}
 
