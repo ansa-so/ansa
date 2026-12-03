@@ -30,7 +30,7 @@ export function MultiChannelSection() {
 							{ name: "Slack", available: false },
 							{ name: "API", available: false },
 							{ name: "SMS", available: false },
-							{ name: "WhatsApp", available: false },
+							{ name: "WhatsApp", available: true },
 							{ name: "Messenger", available: false },
 							{ name: "Mobile App", available: false },
 						].map((channel) => (
