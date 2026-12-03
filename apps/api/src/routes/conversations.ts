@@ -36,6 +36,7 @@ import { marked } from "marked";
 import { Resend } from "resend";
 import { CONVERSATION_RATE_LIMITS } from "../lib/plans";
 import { emitToConversation } from "../lib/socket-emitter";
+import { deliverWhatsAppReply, WHATSAPP_REPLY_ERRORS } from "../lib/whatsapp/replies";
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
@@ -1875,6 +1876,14 @@ conversationsRoute.post("/:id/reply", async (c) => {
 
 	if (!(await verifyAgentOwnership(convo.agentId, userId))) {
 		return c.json({ error: "Unauthorized" }, 403);
+	}
+
+	if (convo.channel === "whatsapp") {
+		const delivery = await deliverWhatsAppReply(conversationId, content.trim());
+		if (!delivery.ok) {
+			const failure = WHATSAPP_REPLY_ERRORS[delivery.reason];
+			return c.json({ error: failure.message }, failure.status);
+		}
 	}
 
 	// Get the current user's info to store with the message

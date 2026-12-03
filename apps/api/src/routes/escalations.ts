@@ -25,6 +25,7 @@ import { Resend } from "resend";
 import { z } from "zod";
 import { renderEmail } from "../lib/email";
 import { emitToConversation } from "../lib/socket-emitter";
+import { deliverWhatsAppReply, WHATSAPP_REPLY_ERRORS } from "../lib/whatsapp/replies";
 
 // Lazy-load socket namespaces to avoid circular dependencies
 let socketNamespaces: { conversationsNamespace: any; dashboardNamespace: any } | null = null;
@@ -986,6 +987,14 @@ escalationsRoute.post("/:id/respond", async (c) => {
 		})
 		.from(conversations)
 		.where(eq(conversations.id, escalation.conversationId));
+
+	if (conversation?.channel === "whatsapp") {
+		const delivery = await deliverWhatsAppReply(escalation.conversationId, content);
+		if (!delivery.ok) {
+			const failure = WHATSAPP_REPLY_ERRORS[delivery.reason];
+			return c.json({ error: failure.message }, failure.status);
+		}
+	}
 
 	// Create the human response message
 	const [message] = await db
