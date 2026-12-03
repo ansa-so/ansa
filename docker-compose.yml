@@ -72,7 +72,7 @@ services:
       - SHOPIFY_CLIENT_ID=${SHOPIFY_CLIENT_ID:-}
       - SHOPIFY_CLIENT_SECRET=${SHOPIFY_CLIENT_SECRET:-}
       - SHOPIFY_SCOPES=${SHOPIFY_SCOPES:-read_orders,write_orders,read_customers,read_products}
-      # Facebook Messenger and WhatsApp (optional); the app secret also signs WhatsApp webhooks
+      # Facebook Messenger (optional)
       - FACEBOOK_APP_ID=${FACEBOOK_APP_ID:-}
       - FACEBOOK_APP_SECRET=${FACEBOOK_APP_SECRET:-}
       # PostHog Analytics (optional)

@@ -18,10 +18,9 @@ The WhatsApp channel connects a WhatsApp Business number to your agent through t
 - A Meta app with the **WhatsApp** product added
 - A WhatsApp Business Account with a registered phone number
 - A **system user access token** with the `whatsapp_business_messaging` and `whatsapp_business_management` permissions
+- The Meta app's **app secret**
 
-<Warning>
-Ansa checks every webhook signature with the app secret configured on the Ansa server (`FACEBOOK_APP_SECRET`). The webhook must come from the Meta app that owns that secret. On a self-hosted install, set `FACEBOOK_APP_SECRET` to that app's secret. If you also use Messenger, both channels must use the same Meta app.
-</Warning>
+The WhatsApp channel needs no server configuration. Each number is stored with its own Meta app secret, so self-hosted and hosted installs connect numbers the same way.
 
 ## Connect a Number
 
@@ -31,6 +30,9 @@ Ansa checks every webhook signature with the app secret configured on the Ansa s
   </Step>
   <Step title="Create an access token">
     In Meta Business Settings, open **Users** → **System users**, add a system user, and assign it your app and your WhatsApp Business Account. Generate a token with `whatsapp_business_messaging` and `whatsapp_business_management`. Temporary tokens from the API Setup page expire after 24 hours.
+  </Step>
+  <Step title="Copy the app secret">
+    In your Meta app, open **App settings** → **Basic** and reveal the **App secret**. Meta signs every webhook with it, and Ansa uses it to check that a message really comes from Meta.
   </Step>
   <Step title="Paste the credentials in Ansa">
     In the dashboard, go to **Channels** → **WhatsApp** and fill in the **Connect a Number** form. Ansa checks the token by reading the number's display name, then subscribes your app to the business account. If Meta rejects the credentials, its error message is shown under the form.
@@ -81,7 +83,7 @@ Click the trash icon on a connected number. The agent stops answering that numbe
 
 **Messages arrive in Meta but nothing shows in Ansa:**
 - Check that the `messages` webhook field is subscribed
-- Check that the Meta app sending the webhook is the one whose app secret is configured on the Ansa server
+- Check that the app secret you pasted belongs to the Meta app where the webhook is configured. Reconnect the number to replace it
 - Check that **AI replies on WhatsApp** is turned on
 
 **Connecting fails with a Meta error:**
