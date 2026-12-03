@@ -15,6 +15,7 @@ const EMPTY_CREDENTIALS: WhatsAppNumberCredentials = {
 	phoneNumberId: "",
 	businessAccountId: "",
 	accessToken: "",
+	appSecret: "",
 };
 
 const FIELDS: ReadonlyArray<{
@@ -39,6 +40,12 @@ const FIELDS: ReadonlyArray<{
 		name: "accessToken",
 		label: "Access token",
 		hint: "A system user token with whatsapp_business_messaging and whatsapp_business_management.",
+		digitsOnly: false,
+	},
+	{
+		name: "appSecret",
+		label: "App secret",
+		hint: "App settings > Basic in your Meta app. Verifies that webhooks come from Meta.",
 		digitsOnly: false,
 	},
 ];
@@ -79,6 +86,7 @@ export function ConnectNumberForm({ onConnect }: ConnectNumberFormProps) {
 			phoneNumberId: credentials.phoneNumberId.trim(),
 			businessAccountId: credentials.businessAccountId.trim(),
 			accessToken: credentials.accessToken.trim(),
+			appSecret: credentials.appSecret.trim(),
 		};
 		const errors = validate(trimmed);
 		setFieldErrors(errors);

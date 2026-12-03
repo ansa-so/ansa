@@ -29,6 +29,7 @@ export interface WhatsAppNumberCredentials {
 	phoneNumberId: string;
 	businessAccountId: string;
 	accessToken: string;
+	appSecret: string;
 }
 
 const JSON_HEADERS = { "Content-Type": "application/json" };
