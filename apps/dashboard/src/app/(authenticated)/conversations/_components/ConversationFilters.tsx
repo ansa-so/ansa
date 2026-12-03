@@ -12,6 +12,7 @@ import {
 	Mail,
 	MessageSquare,
 	MousePointerClick,
+	Smartphone,
 	Target,
 	ThumbsDown,
 	ThumbsUp,
@@ -42,6 +43,7 @@ const CHANNELS = [
 	{ id: "widget", label: "Widget", icon: MessageSquare },
 	{ id: "iframe", label: "Iframe", icon: Globe },
 	{ id: "email", label: "Email", icon: Mail },
+	{ id: "whatsapp", label: "WhatsApp", icon: Smartphone },
 ] as const;
 
 // Map confidence level IDs to icons

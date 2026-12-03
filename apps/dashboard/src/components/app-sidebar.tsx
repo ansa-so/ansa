@@ -23,6 +23,7 @@ import {
 	Settings,
 	Shield,
 	ShoppingBag,
+	Smartphone,
 	Sparkles,
 	Target,
 	User,
@@ -472,6 +473,7 @@ export function AppSidebar() {
 		{ icon: Code, label: "Embed", href: "/channels/embed" },
 		{ icon: Mail, label: "Email", href: "/channels/email" },
 		{ icon: MessageCircle, label: "Messenger", href: "/channels/messenger" },
+		{ icon: Smartphone, label: "WhatsApp", href: "/channels/whatsapp" },
 	];
 
 	const automationItems = [

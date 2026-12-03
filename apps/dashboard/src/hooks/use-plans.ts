@@ -83,3 +83,17 @@ export function usePlansWithCurrent() {
 		error: plansError || usageError,
 	};
 }
+
+type PlanFlag = { [K in keyof Plan]: Plan[K] extends boolean ? K : never }[keyof Plan];
+
+const UNLIMITED_PLAN_ID = "unlimited";
+
+/** True while plans load, so gated pages render their content instead of flashing a lock. */
+export function usePlanFlag(flag: PlanFlag) {
+	const { plans, currentPlanId, isLoading } = usePlansWithCurrent();
+	if (isLoading || !currentPlanId || currentPlanId === UNLIMITED_PLAN_ID) {
+		return true;
+	}
+
+	return plans.find((plan) => plan.id === currentPlanId)?.[flag] ?? false;
+}

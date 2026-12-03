@@ -15,6 +15,7 @@ export interface Plan {
 	hasEscalation: boolean;
 	hasEmailChannel: boolean;
 	hasMessengerChannel: boolean;
+	hasWhatsAppChannel: boolean;
 	stripePriceId: string | null;
 	stripePriceIdMonthly: string | null;
 	stripePriceIdYearly: string | null;
@@ -130,6 +131,11 @@ export function getPlanFeatures(plan: Plan): (string | PlanFeature)[] {
 	// Facebook Messenger channel
 	if (plan.hasMessengerChannel) {
 		features.push("Facebook Messenger");
+	}
+
+	// WhatsApp channel
+	if (plan.hasWhatsAppChannel) {
+		features.push("WhatsApp");
 	}
 
 	// Shopify integration (all plans)

@@ -2,12 +2,12 @@ import type { ToolBlockData } from "@ansa/types";
 import { getConfig as getRuntimeConfig } from "@/lib/runtime-config";
 import { getGlobalSessionToken, getGlobalShop, isShopifyEmbedded } from "./shopify-context";
 
-const API_BASE = getRuntimeConfig().apiUrl || "http://localhost:3001";
+export const API_BASE = getRuntimeConfig().apiUrl || "http://localhost:3001";
 
 /**
  * Authenticated fetch wrapper that uses Shopify session tokens when embedded
  */
-async function apiFetch(url: string, options: RequestInit = {}): Promise<Response> {
+export async function apiFetch(url: string, options: RequestInit = {}): Promise<Response> {
 	// Check if we're in Shopify embedded context
 	if (isShopifyEmbedded()) {
 		const headers = new Headers(options.headers);
