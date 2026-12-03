@@ -10,6 +10,7 @@ import { recordInboundMessage, replyToInboundMessage } from "../lib/whatsapp/inb
 import {
 	connectNumber,
 	disconnectNumber,
+	findAppSecrets,
 	getSettings,
 	isKnownVerifyToken,
 	listNumbers,
@@ -69,11 +70,16 @@ whatsappRoute.get("/webhook", async (c) => {
 	return c.text(challenge);
 });
 
+/**
+ * Each number is signed with its own Meta app's secret, so the unverified body is read only
+ * to find which numbers it claims to address, and each message is processed only when its
+ * number's secret verifies the signature.
+ */
 whatsappRoute.post("/webhook", async (c) => {
 	const rawBody = await c.req.text();
-	const signature = c.req.header("x-hub-signature-256") ?? "";
-	if (!verifyMetaWebhookSignature(rawBody, signature, process.env.FACEBOOK_APP_SECRET)) {
-		return c.text("Invalid signature", 403);
+	const signature = c.req.header("x-hub-signature-256");
+	if (!signature) {
+		return c.text("Missing signature", 403);
 	}
 
 	let payload: unknown;
@@ -83,7 +89,26 @@ whatsappRoute.post("/webhook", async (c) => {
 		return c.text("OK", 200);
 	}
 
-	for (const message of extractInboundTextMessages(payload)) {
+	const messages = extractInboundTextMessages(payload);
+	const appSecrets = await findAppSecrets([...new Set(messages.map((m) => m.phoneNumberId))]);
+	if (appSecrets.size === 0) {
+		return c.text("OK", 200);
+	}
+
+	const verifiedNumbers = new Set(
+		[...appSecrets]
+			.filter(([, appSecret]) => verifyMetaWebhookSignature(rawBody, signature, appSecret))
+			.map(([phoneNumberId]) => phoneNumberId),
+	);
+	if (verifiedNumbers.size === 0) {
+		return c.text("Invalid signature", 403);
+	}
+
+	for (const message of messages) {
+		if (!verifiedNumbers.has(message.phoneNumberId)) {
+			continue;
+		}
+
 		const recorded = await recordInboundMessage(message);
 		if (!recorded) {
 			continue;

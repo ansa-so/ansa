@@ -3,7 +3,12 @@ import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const APP_SECRET = "test-app-secret";
+const NUMBER_A = "106540352242922";
+const NUMBER_B = "107655329736812";
+const APP_SECRETS = new Map([
+	[NUMBER_A, "secret-of-number-a"],
+	[NUMBER_B, "secret-of-number-b"],
+]);
 const OWNER = "user-owner";
 const AGENT_ID = "6f1c2a52-6d3e-4b8f-9a3c-1d2e3f4a5b6c";
 
@@ -14,6 +19,7 @@ const inbound = vi.hoisted(() => ({
 const numbers = vi.hoisted(() => ({
 	connectNumber: vi.fn(),
 	disconnectNumber: vi.fn(),
+	findAppSecrets: vi.fn(),
 	getSettings: vi.fn(),
 	isKnownVerifyToken: vi.fn(),
 	listNumbers: vi.fn(),
@@ -46,33 +52,33 @@ function mount(user: { id: string } | null = { id: OWNER }) {
 	return app;
 }
 
-function textMessagePayload(messageIds: string[]) {
+function textMessagePayload(messages: Array<{ id: string; phoneNumberId?: string }>) {
 	return JSON.stringify({
 		object: "whatsapp_business_account",
 		entry: [
 			{
 				id: "102290129340398",
-				changes: [
-					{
-						field: "messages",
-						value: {
-							metadata: { phone_number_id: "106540352242922" },
-							messages: messageIds.map((id) => ({
+				changes: messages.map(({ id, phoneNumberId = NUMBER_A }) => ({
+					field: "messages",
+					value: {
+						metadata: { phone_number_id: phoneNumberId },
+						messages: [
+							{
 								from: "16505551234",
 								id,
 								timestamp: "1749416383",
 								type: "text",
 								text: { body: "Hello" },
-							})),
-						},
+							},
+						],
 					},
-				],
+				})),
 			},
 		],
 	});
 }
 
-function postWebhook(body: string, secret = APP_SECRET) {
+function postWebhook(body: string, secret = APP_SECRETS.get(NUMBER_A) ?? "") {
 	const signature = crypto.createHmac("sha256", secret).update(body).digest("hex");
 	return mount(null).request("/whatsapp/webhook", {
 		method: "POST",
@@ -81,13 +87,17 @@ function postWebhook(body: string, secret = APP_SECRET) {
 	});
 }
 
+function recordedIds() {
+	return inbound.recordInboundMessage.mock.calls.map(([message]) => message.messageId);
+}
+
 function postNumber(body: Record<string, unknown>) {
 	return mount().request("/whatsapp/numbers", {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
 		body: JSON.stringify({
 			agentId: AGENT_ID,
-			phoneNumberId: "106540352242922",
+			phoneNumberId: NUMBER_A,
 			businessAccountId: "102290129340398",
 			accessToken: "EAAG",
 			appSecret: "number-app-secret",
@@ -98,7 +108,10 @@ function postNumber(body: Record<string, unknown>) {
 
 beforeEach(() => {
 	vi.clearAllMocks();
-	vi.stubEnv("FACEBOOK_APP_SECRET", APP_SECRET);
+	numbers.findAppSecrets.mockImplementation(
+		async (ids: string[]) =>
+			new Map([...APP_SECRETS].filter(([phoneNumberId]) => ids.includes(phoneNumberId))),
+	);
 	inbound.replyToInboundMessage.mockResolvedValue(undefined);
 	requireOwnedAgent.mockResolvedValue(undefined);
 });
@@ -128,8 +141,41 @@ describe("GET /whatsapp/webhook", () => {
 });
 
 describe("POST /whatsapp/webhook", () => {
-	it("rejects a payload not signed with the app secret", async () => {
-		const res = await postWebhook(textMessagePayload(["wamid.1"]), "another-secret");
+	it("processes a message signed with its number's app secret", async () => {
+		const res = await postWebhook(textMessagePayload([{ id: "wamid.1" }]));
+		expect(res.status).toBe(200);
+		expect(recordedIds()).toEqual(["wamid.1"]);
+	});
+
+	it("rejects a body signed with another number's app secret", async () => {
+		const body = textMessagePayload([{ id: "wamid.1" }]);
+		const res = await postWebhook(body, APP_SECRETS.get(NUMBER_B));
+		expect(res.status).toBe(403);
+		expect(inbound.recordInboundMessage).not.toHaveBeenCalled();
+	});
+
+	it("processes only the messages whose number's secret verified", async () => {
+		const body = textMessagePayload([
+			{ id: "wamid.a", phoneNumberId: NUMBER_A },
+			{ id: "wamid.b", phoneNumberId: NUMBER_B },
+		]);
+		const res = await postWebhook(body, APP_SECRETS.get(NUMBER_B));
+		expect(res.status).toBe(200);
+		expect(recordedIds()).toEqual(["wamid.b"]);
+	});
+
+	it("acknowledges a message for an unknown number without processing it", async () => {
+		const body = textMessagePayload([{ id: "wamid.1", phoneNumberId: "999" }]);
+		const res = await postWebhook(body, "any-secret");
+		expect(res.status).toBe(200);
+		expect(inbound.recordInboundMessage).not.toHaveBeenCalled();
+	});
+
+	it("rejects a request without a signature", async () => {
+		const res = await mount(null).request("/whatsapp/webhook", {
+			method: "POST",
+			body: textMessagePayload([{ id: "wamid.1" }]),
+		});
 		expect(res.status).toBe(403);
 		expect(inbound.recordInboundMessage).not.toHaveBeenCalled();
 	});
@@ -138,7 +184,9 @@ describe("POST /whatsapp/webhook", () => {
 		const recorded = { conversationId: "conversation-1" };
 		inbound.recordInboundMessage.mockResolvedValueOnce(recorded).mockResolvedValueOnce(null);
 
-		const res = await postWebhook(textMessagePayload(["wamid.new", "wamid.duplicate"]));
+		const res = await postWebhook(
+			textMessagePayload([{ id: "wamid.new" }, { id: "wamid.duplicate" }]),
+		);
 
 		expect(res.status).toBe(200);
 		expect(inbound.recordInboundMessage).toHaveBeenCalledTimes(2);
@@ -148,15 +196,15 @@ describe("POST /whatsapp/webhook", () => {
 	it("answers 200 before the reply finishes, and survives a failed reply", async () => {
 		inbound.recordInboundMessage.mockResolvedValue({ conversationId: "conversation-1" });
 		inbound.replyToInboundMessage.mockReturnValue(new Promise(() => {}));
-		expect((await postWebhook(textMessagePayload(["wamid.1"]))).status).toBe(200);
+		expect((await postWebhook(textMessagePayload([{ id: "wamid.1" }]))).status).toBe(200);
 
 		inbound.replyToInboundMessage.mockRejectedValue(new Error("LLM down"));
-		expect((await postWebhook(textMessagePayload(["wamid.2"]))).status).toBe(200);
+		expect((await postWebhook(textMessagePayload([{ id: "wamid.2" }]))).status).toBe(200);
 	});
 
 	it("answers non-200 when recording fails, so Meta retries", async () => {
 		inbound.recordInboundMessage.mockRejectedValue(new Error("connection refused"));
-		const res = await postWebhook(textMessagePayload(["wamid.1"]));
+		const res = await postWebhook(textMessagePayload([{ id: "wamid.1" }]));
 		expect(res.status).toBe(500);
 	});
 

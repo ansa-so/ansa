@@ -4,6 +4,7 @@ import {
 	and,
 	eq,
 	getDb,
+	inArray,
 	type WhatsAppLowConfidenceAction,
 	whatsappChannelSettings,
 	whatsappNumbers,
@@ -70,6 +71,19 @@ export async function isKnownVerifyToken(token: string): Promise<boolean> {
 		.where(eq(whatsappNumbers.webhookVerifyToken, token))
 		.limit(1);
 	return Boolean(number);
+}
+
+/** App secrets of the connected numbers among `phoneNumberIds`, keyed by phone number id. */
+export async function findAppSecrets(phoneNumberIds: string[]): Promise<Map<string, string>> {
+	if (phoneNumberIds.length === 0) {
+		return new Map();
+	}
+
+	const rows = await getDb()
+		.select({ phoneNumberId: whatsappNumbers.phoneNumberId, appSecret: whatsappNumbers.appSecret })
+		.from(whatsappNumbers)
+		.where(inArray(whatsappNumbers.phoneNumberId, phoneNumberIds));
+	return new Map(rows.map((row) => [row.phoneNumberId, row.appSecret]));
 }
 
 export async function listNumbers(agentId: string): Promise<WhatsAppNumber[]> {
