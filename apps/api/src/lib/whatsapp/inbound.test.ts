@@ -112,7 +112,11 @@ vi.mock("./graph-client", async (importOriginal) => ({
 	sendTextMessage,
 }));
 
-import { type RecordedInboundMessage, recordInboundMessage, replyToInboundMessage } from "./inbound";
+import {
+	type RecordedInboundMessage,
+	recordInboundMessage,
+	replyToInboundMessage,
+} from "./inbound";
 import type { InboundTextMessage } from "./webhook-payload";
 
 const message: InboundTextMessage = {

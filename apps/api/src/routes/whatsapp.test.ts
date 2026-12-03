@@ -187,7 +187,8 @@ describe("POST /whatsapp/numbers", () => {
 		);
 		const res = await postNumber({});
 		expect(res.status).toBe(422);
-		expect((await res.json()).error).toContain("Invalid OAuth access token");
+		const body = (await res.json()) as { error: string };
+		expect(body.error).toContain("Invalid OAuth access token");
 	});
 
 	it("refuses a number connected to another account", async () => {
