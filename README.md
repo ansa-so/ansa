@@ -261,7 +261,7 @@ empty.
 | `RESEND_WEBHOOK_SECRET` | Resend webhook signing secret | - |
 | `SHOPIFY_CLIENT_ID` / `SHOPIFY_CLIENT_SECRET` | Shopify app credentials | - |
 | `SHOPIFY_SCOPES` | Requested Shopify OAuth scopes | `read_orders,write_orders,read_customers,read_products` |
-| `FACEBOOK_APP_ID` / `FACEBOOK_APP_SECRET` | Facebook Messenger app credentials | - |
+| `FACEBOOK_APP_ID` / `FACEBOOK_APP_SECRET` | Meta app credentials for Messenger. The app secret also verifies WhatsApp webhook signatures | - |
 | `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` | Stripe API and webhook secrets | - |
 | `STRIPE_PRICE_STARTER_MONTHLY` / `STRIPE_PRICE_STARTER_YEARLY` | Starter price IDs | - |
 | `STRIPE_PRICE_GROWTH_MONTHLY` / `STRIPE_PRICE_GROWTH_YEARLY` | Growth price IDs | - |

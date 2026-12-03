@@ -1,0 +1,103 @@
+---
+title: WhatsApp
+description: "Let your AI agent answer WhatsApp messages from your knowledge base"
+---
+
+The WhatsApp channel connects a WhatsApp Business number to your agent through the WhatsApp Cloud API. When a customer messages the number, your agent answers from your knowledge base. Every conversation shows up in your inbox, where a teammate can take over and reply.
+
+## How It Works
+
+1. **A customer messages** your WhatsApp Business number
+2. **Meta forwards the message** to Ansa through a signed webhook
+3. **Your agent replies** from your knowledge base, as plain text
+4. **The conversation appears** in your inbox next to widget chats, emails and Messenger
+
+## Prerequisites
+
+- An Ansa account on the **Growth plan or higher**
+- A Meta app with the **WhatsApp** product added
+- A WhatsApp Business Account with a registered phone number
+- A **system user access token** with the `whatsapp_business_messaging` and `whatsapp_business_management` permissions
+
+<Warning>
+Ansa checks every webhook signature with the app secret configured on the Ansa server (`FACEBOOK_APP_SECRET`). The webhook must come from the Meta app that owns that secret. On a self-hosted install, set `FACEBOOK_APP_SECRET` to that app's secret. If you also use Messenger, both channels must use the same Meta app.
+</Warning>
+
+## Connect a Number
+
+<Steps>
+  <Step title="Find your IDs">
+    In your Meta app, open **WhatsApp** → **API Setup**. Copy the **Phone number ID** and the **WhatsApp Business Account ID**. The phone number ID is not the phone number itself.
+  </Step>
+  <Step title="Create an access token">
+    In Meta Business Settings, open **Users** → **System users**, add a system user, and assign it your app and your WhatsApp Business Account. Generate a token with `whatsapp_business_messaging` and `whatsapp_business_management`. Temporary tokens from the API Setup page expire after 24 hours.
+  </Step>
+  <Step title="Paste the credentials in Ansa">
+    In the dashboard, go to **Channels** → **WhatsApp** and fill in the **Connect a Number** form. Ansa checks the token by reading the number's display name, then subscribes your app to the business account. If Meta rejects the credentials, its error message is shown under the form.
+  </Step>
+  <Step title="Configure the webhook">
+    Copy the **Callback URL** and the number's **Verify token** from the **Webhook Configuration** card. In your Meta app, open **WhatsApp** → **Configuration**, click **Edit** under Webhook, paste both values and click **Verify and save**. Then subscribe to the `messages` webhook field.
+  </Step>
+  <Step title="Send a test message">
+    Message your business number from a personal WhatsApp account. The conversation appears in your inbox and the agent replies within a few seconds.
+  </Step>
+</Steps>
+
+You can connect several numbers to one agent. Each number has its own verify token, and any of them verifies the webhook.
+
+## Settings
+
+Open **Settings** → **WhatsApp** → **Channel**.
+
+| Setting | Description |
+|---------|-------------|
+| **AI replies on WhatsApp** | Turns automatic replies on or off for every connected number |
+| **Confidence threshold** | A reply scored below this value (0 to 100%) counts as low confidence. Default 70% |
+| **Low confidence action** | What happens to a low-confidence reply |
+
+| Low confidence action | What happens |
+|-----------------------|--------------|
+| **Reply anyway** | The reply is sent. This is the default |
+| **Hold for a human** | The reply is kept as an unsent draft and the conversation is marked as needing attention |
+
+The agent also stays silent when AI is turned off for the agent, when the conversation has an open escalation, or when your plan's message limit is reached. In the last case the conversation is marked as needing attention.
+
+## Replying from the Inbox
+
+Reply to a WhatsApp conversation from the inbox as you would to any other conversation. The message goes out from the business number the customer wrote to.
+
+WhatsApp only allows free-form replies within **24 hours** of the customer's last message. After that, Ansa refuses the reply and saves nothing. You can reply again once the customer sends a new message.
+
+## Disconnecting a Number
+
+Click the trash icon on a connected number. The agent stops answering that number and its conversations can no longer be answered from the inbox. Past conversations stay in your inbox. Remove the webhook in your Meta app as well if you no longer use it.
+
+## Troubleshooting
+
+**Webhook verification fails in Meta:**
+- Connect the number in Ansa before you verify the webhook
+- Paste the verify token exactly as shown on the WhatsApp channel page
+- Check that the callback URL is reachable over HTTPS
+
+**Messages arrive in Meta but nothing shows in Ansa:**
+- Check that the `messages` webhook field is subscribed
+- Check that the Meta app sending the webhook is the one whose app secret is configured on the Ansa server
+- Check that **AI replies on WhatsApp** is turned on
+
+**Connecting fails with a Meta error:**
+- The token has expired or lacks the `whatsapp_business_management` permission
+- The phone number ID and business account ID do not belong together
+
+**The agent does not reply:**
+- AI is turned off for the agent, or the conversation has an open escalation
+- The reply was below the confidence threshold and the action is **Hold for a human**
+
+## Limitations
+
+- **Text only**: images, audio, documents, locations and other message types are ignored.
+- **No templates**: Ansa cannot start a conversation or reply after the 24-hour window closes.
+- **No tools**: WhatsApp replies come from the knowledge base only. Tools such as Shopify order lookups are not used on this channel yet.
+
+## Pricing
+
+The WhatsApp channel is included in the **Growth** plan and above at no additional cost. Each AI reply counts toward your monthly message quota.
