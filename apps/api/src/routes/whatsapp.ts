@@ -27,6 +27,7 @@ const connectNumberSchema = z.object({
 	phoneNumberId: metaIdSchema,
 	businessAccountId: metaIdSchema,
 	accessToken: z.string().trim().min(1),
+	appSecret: z.string().trim().min(1),
 });
 
 const updateSettingsSchema = z.object({

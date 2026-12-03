@@ -1,5 +1,5 @@
 {
-  "id": "d4ce0f52-b2ca-4efa-ad7b-be4185e3652d",
+  "id": "e511e5aa-5e52-451f-be9d-331be34f9eef",
   "prevId": "d75790ad-cd25-4932-a72b-7682ef23406f",
   "version": "7",
   "dialect": "postgresql",
@@ -8601,6 +8601,12 @@
         },
         "access_token": {
           "name": "access_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "app_secret": {
+          "name": "app_secret",
           "type": "text",
           "primaryKey": false,
           "notNull": true

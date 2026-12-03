@@ -23,6 +23,7 @@ CREATE TABLE "whatsapp_numbers" (
 	"display_phone_number" text NOT NULL,
 	"verified_name" text NOT NULL,
 	"access_token" text NOT NULL,
+	"app_secret" text NOT NULL,
 	"webhook_verify_token" text NOT NULL,
 	"created_at" timestamp DEFAULT now() NOT NULL,
 	"updated_at" timestamp DEFAULT now() NOT NULL,

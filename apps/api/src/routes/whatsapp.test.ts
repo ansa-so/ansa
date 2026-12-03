@@ -90,6 +90,7 @@ function postNumber(body: Record<string, unknown>) {
 			phoneNumberId: "106540352242922",
 			businessAccountId: "102290129340398",
 			accessToken: "EAAG",
+			appSecret: "number-app-secret",
 			...body,
 		}),
 	});

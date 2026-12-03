@@ -45,6 +45,7 @@ export const whatsappNumbers = pgTable(
 		displayPhoneNumber: text("display_phone_number").notNull(),
 		verifiedName: text("verified_name").notNull(),
 		accessToken: text("access_token").notNull(),
+		appSecret: text("app_secret").notNull(),
 		webhookVerifyToken: text("webhook_verify_token").notNull(),
 		createdAt: timestamp("created_at").defaultNow().notNull(),
 		updatedAt: timestamp("updated_at").defaultNow().notNull(),

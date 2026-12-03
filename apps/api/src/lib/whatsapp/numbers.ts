@@ -34,6 +34,7 @@ export interface ConnectNumberRequest {
 	phoneNumberId: string;
 	businessAccountId: string;
 	accessToken: string;
+	appSecret: string;
 }
 
 export type ConnectNumberResult =
@@ -84,7 +85,7 @@ export async function listNumbers(agentId: string): Promise<WhatsAppNumber[]> {
  * the number. Graph failures throw `WhatsAppGraphError`.
  */
 export async function connectNumber(request: ConnectNumberRequest): Promise<ConnectNumberResult> {
-	const { userId, agentId, phoneNumberId, businessAccountId, accessToken } = request;
+	const { userId, agentId, phoneNumberId, businessAccountId, accessToken, appSecret } = request;
 
 	const profile = await fetchPhoneNumber(phoneNumberId, accessToken);
 	await subscribeAppToBusinessAccount(businessAccountId, accessToken);
@@ -102,7 +103,7 @@ export async function connectNumber(request: ConnectNumberRequest): Promise<Conn
 			return { ok: false, reason: "owned_by_another_account" } as const;
 		}
 
-		const fields = { agentId, businessAccountId, accessToken, ...profile };
+		const fields = { agentId, businessAccountId, accessToken, appSecret, ...profile };
 		const [saved] = existing
 			? await tx
 					.update(whatsappNumbers)
