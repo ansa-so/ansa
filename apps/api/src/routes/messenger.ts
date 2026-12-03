@@ -14,6 +14,7 @@ import type { AIQuality } from "@ansa/types";
 import { getPersonaSystemPrompt } from "@ansa/utils";
 import { Hono } from "hono";
 import { streamChat } from "../lib/llm";
+import { verifyMetaWebhookSignature } from "../lib/meta-webhook";
 import { resolveTierToModel } from "../lib/models";
 import { requireParam } from "../lib/params";
 import { getEffectivePlanLimits, getUserPlan } from "../lib/plans";
@@ -38,21 +39,6 @@ const FB_APP_ID = process.env.FACEBOOK_APP_ID;
 const FB_APP_SECRET = process.env.FACEBOOK_APP_SECRET;
 const DASHBOARD_URL = process.env.DASHBOARD_URL || "http://localhost:3000";
 const API_URL = process.env.API_URL || "http://localhost:3001";
-
-// Verify Facebook webhook signature
-function verifyFacebookSignature(body: string, signature: string): boolean {
-	if (!FB_APP_SECRET || !signature) return false;
-
-	const expectedSignature = crypto.createHmac("sha256", FB_APP_SECRET).update(body).digest("hex");
-
-	const providedSignature = signature.replace("sha256=", "");
-
-	try {
-		return crypto.timingSafeEqual(Buffer.from(expectedSignature), Buffer.from(providedSignature));
-	} catch {
-		return false;
-	}
-}
 
 // Generate a random webhook verify token
 function generateVerifyToken(): string {
@@ -151,7 +137,7 @@ messengerRoute.post("/webhook", async (c) => {
 	const rawBody = await c.req.text();
 
 	// Verify signature
-	if (!verifyFacebookSignature(rawBody, signature || "")) {
+	if (!verifyMetaWebhookSignature(rawBody, signature || "", FB_APP_SECRET)) {
 		console.error("[messenger/webhook] Invalid signature");
 		return c.text("Invalid signature", 403);
 	}
