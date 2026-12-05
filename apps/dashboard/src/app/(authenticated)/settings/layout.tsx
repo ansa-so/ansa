@@ -14,6 +14,7 @@ import {
 	Palette,
 	Settings,
 	Shield,
+	Smartphone,
 	Sparkles,
 	ToggleLeft,
 	UserRoundCog,
@@ -56,6 +57,10 @@ const MESSENGER_SECTIONS_FULL = [
 	{ href: "/settings/channels/messenger/confidence", label: "AI Confidence", icon: Bot },
 ];
 
+const WHATSAPP_SECTIONS = [
+	{ href: "/settings/channels/whatsapp", label: "Channel", icon: Smartphone },
+];
+
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {
 	return (
 		<ChannelSettingsProvider>
@@ -78,6 +83,7 @@ function SettingsLayoutInner({ children }: { children: React.ReactNode }) {
 		{ title: "Embed", items: EMBED_SECTIONS },
 		{ title: "Email", items: emailSections },
 		{ title: "Messenger", items: messengerSections },
+		{ title: "WhatsApp", items: WHATSAPP_SECTIONS },
 	];
 
 	return (

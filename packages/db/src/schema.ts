@@ -2032,3 +2032,4 @@ export const attachments = pgTable(
 
 export type Attachment = typeof attachments.$inferSelect;
 export type NewAttachment = typeof attachments.$inferInsert;
+export * from "./schema/whatsapp";

@@ -33,7 +33,7 @@ const CHANNELS = [
 		name: "WhatsApp Business",
 		desc: "Encrypted mobile protocol for 1:1 automated recovery.",
 		icon: Smartphone,
-		status: "pending" as const,
+		status: "active" as const,
 		version: "v1.1.2",
 	},
 	{

@@ -65,6 +65,7 @@ export const PLAN_LIMITS = {
 		hasEscalation: false, // Escalation feature not available
 		hasEmailChannel: false, // Email channel not available
 		hasMessengerChannel: false, // Facebook Messenger not available
+		hasWhatsAppChannel: false,
 	},
 	starter: {
 		name: "Starter",
@@ -79,6 +80,7 @@ export const PLAN_LIMITS = {
 		hasEscalation: false, // Escalation feature not available
 		hasEmailChannel: false, // Email channel not available
 		hasMessengerChannel: false, // Facebook Messenger not available
+		hasWhatsAppChannel: false,
 	},
 	growth: {
 		name: "Growth",
@@ -93,6 +95,7 @@ export const PLAN_LIMITS = {
 		hasEscalation: true, // Escalation feature available
 		hasEmailChannel: true, // Email channel available
 		hasMessengerChannel: true, // Facebook Messenger available
+		hasWhatsAppChannel: true,
 	},
 	pro: {
 		name: "Pro",
@@ -107,6 +110,7 @@ export const PLAN_LIMITS = {
 		hasEscalation: true, // Escalation feature available
 		hasEmailChannel: true, // Email channel available
 		hasMessengerChannel: true, // Facebook Messenger available
+		hasWhatsAppChannel: true,
 	},
 	enterprise: {
 		name: "Enterprise",
@@ -121,6 +125,7 @@ export const PLAN_LIMITS = {
 		hasEscalation: true, // Escalation feature available
 		hasEmailChannel: true, // Email channel available
 		hasMessengerChannel: true, // Facebook Messenger available
+		hasWhatsAppChannel: true,
 	},
 } as const;
 
@@ -141,6 +146,7 @@ interface ExtendedPlanConfig {
 	hasEscalation: boolean;
 	hasEmailChannel: boolean;
 	hasMessengerChannel: boolean;
+	hasWhatsAppChannel: boolean;
 }
 
 // =============================================================================
@@ -168,6 +174,7 @@ export function getEffectivePlanLimits(planId: string): ExtendedPlanConfig {
 			hasEscalation: true, // Self-hosted always has escalation
 			hasEmailChannel: true, // Self-hosted always has email channel
 			hasMessengerChannel: true, // Self-hosted always has Facebook Messenger
+			hasWhatsAppChannel: true,
 		};
 	}
 	return PLAN_LIMITS[planId as PlanId] ?? PLAN_LIMITS.free;
@@ -266,6 +273,7 @@ export function getAllPlans() {
 		hasEscalation: plan.hasEscalation,
 		hasEmailChannel: plan.hasEmailChannel,
 		hasMessengerChannel: plan.hasMessengerChannel,
+		hasWhatsAppChannel: plan.hasWhatsAppChannel,
 		stripePriceId: getStripePriceId(id, "monthly"),
 		stripePriceIdMonthly: getStripePriceId(id, "monthly"),
 		stripePriceIdYearly: getStripePriceId(id, "yearly"),

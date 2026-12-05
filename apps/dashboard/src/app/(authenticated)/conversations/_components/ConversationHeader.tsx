@@ -11,6 +11,7 @@ import {
 	Info,
 	Mail,
 	MessageSquare,
+	Smartphone,
 	Sparkles,
 	User,
 	Wrench,
@@ -96,6 +97,7 @@ export function ConversationHeader({
 								{conversation.channel === "widget" && <MessageSquare size={10} />}
 								{conversation.channel === "iframe" && <Globe size={10} />}
 								{conversation.channel === "email" && <Mail size={10} />}
+								{conversation.channel === "whatsapp" && <Smartphone size={10} />}
 								{conversation.channel}
 							</span>
 						)}

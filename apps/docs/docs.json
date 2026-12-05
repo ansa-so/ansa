@@ -95,6 +95,7 @@
 					"integrations/shopify",
 					"integrations/email",
 					"integrations/messenger",
+					"integrations/whatsapp",
 					"integrations/trigger-templates"
 				]
 			},
