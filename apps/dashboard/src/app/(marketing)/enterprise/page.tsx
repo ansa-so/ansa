@@ -16,7 +16,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { Title } from "@/components/ui/title";
-import { getConfig } from "@/lib/runtime-config";
+import { docsSiteUrl } from "@/lib/runtime-config";
 
 const features = [
 	{
@@ -88,7 +88,7 @@ const benefits = [
 ];
 
 export default function EnterprisePage() {
-	const docsUrl = getConfig().docsUrl || "https://docs.ansa.so";
+	const docsUrl = docsSiteUrl();
 
 	return (
 		<div>

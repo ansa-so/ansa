@@ -66,7 +66,7 @@ import {
 import { signOut, useSession } from "@/lib/auth-client";
 import { useConfig } from "@/lib/config-context";
 import { playNotificationSound } from "@/lib/notification-sound";
-import { getConfig } from "@/lib/runtime-config";
+import { docsSiteUrl } from "@/lib/runtime-config";
 import { useShopifyHref } from "@/lib/shopify-context";
 import { cn } from "@/lib/utils";
 
@@ -80,7 +80,7 @@ function SidebarUserMenu({
 }) {
 	const { data: session } = useSession();
 	const router = useRouter();
-	const docsUrl = getConfig().docsUrl || "https://docs.ansa.so";
+	const docsUrl = docsSiteUrl();
 
 	const user = session?.user;
 	const initials = user?.name?.charAt(0)?.toUpperCase() || user?.email?.charAt(0)?.toUpperCase();

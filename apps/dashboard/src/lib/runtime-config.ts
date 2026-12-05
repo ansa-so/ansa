@@ -81,6 +81,45 @@ export function getConfig(): RuntimeConfig {
 	return { ...DEV_DEFAULTS, ...(window.__ANSA_CONFIG__ ?? {}) };
 }
 
+/** Canonical public origins, used when a production build has no URL to read. */
+const PRODUCTION_SITE_URL = "https://ansa.so";
+const PRODUCTION_DOCS_URL = "https://docs.ansa.so";
+
+/**
+ * Resolve a public URL that ends up in prerendered output.
+ *
+ * Marketing pages are prerendered at build time, and the image is built without
+ * its URLs (they are configured at container start). Reading
+ * `getConfig().dashboardUrl` or `.docsUrl` there returned the development
+ * default, which is never empty, so a `|| "https://ansa.so"` fallback could not
+ * apply and http://localhost:3000 was baked into those pages. A production build
+ * now falls back to the canonical origin; development keeps localhost.
+ */
+function publicUrl(
+	key: "dashboardUrl" | "docsUrl",
+	fromEnv: string | undefined,
+	productionFallback: string,
+): string {
+	const configured = typeof window === "undefined" ? fromEnv : window.__ANSA_CONFIG__?.[key];
+	if (configured) {
+		return configured.replace(/\/+$/, "");
+	}
+	return process.env.NODE_ENV === "production" ? productionFallback : DEV_DEFAULTS[key];
+}
+
+/**
+ * The public origin for everything a crawler or a link preview reads: sitemap,
+ * robots.txt, canonical and Open Graph URLs, structured data.
+ */
+export function siteUrl(): string {
+	return publicUrl("dashboardUrl", process.env.DASHBOARD_URL, PRODUCTION_SITE_URL);
+}
+
+/** The documentation origin, for links rendered into prerendered pages. */
+export function docsSiteUrl(): string {
+	return publicUrl("docsUrl", process.env.DOCS_URL, PRODUCTION_DOCS_URL);
+}
+
 /** Convenience accessor for the value that matters most often. */
 export function apiUrl(): string {
 	return getConfig().apiUrl;

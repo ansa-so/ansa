@@ -5,9 +5,9 @@ import { notFound } from "next/navigation";
 import { BreadcrumbSchema, ComparisonSchema } from "@/components/seo/structured-data";
 import { Title } from "@/components/ui/title";
 import { competitorIds, competitors, getCompetitor } from "@/data/competitors";
-import { getConfig } from "@/lib/runtime-config";
+import { siteUrl } from "@/lib/runtime-config";
 
-const BASE_URL = getConfig().dashboardUrl || "https://ansa.so";
+const BASE_URL = siteUrl();
 
 interface PageProps {
 	params: Promise<{ competitor: string }>;

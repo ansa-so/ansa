@@ -22,9 +22,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { Title } from "@/components/ui/title";
-import { getConfig } from "@/lib/runtime-config";
+import { docsSiteUrl, siteUrl } from "@/lib/runtime-config";
 
-const BASE_URL = getConfig().dashboardUrl || "https://ansa.so";
+const BASE_URL = siteUrl();
 
 export const metadata: Metadata = {
 	title: "AI Lead Generation — 5x Your Conversion Rate",
@@ -115,7 +115,7 @@ const useCases = [
 ];
 
 export default function LeadGenerationPage() {
-	const docsUrl = getConfig().docsUrl || "https://docs.ansa.so";
+	const docsUrl = docsSiteUrl();
 
 	return (
 		<div className="min-h-screen">

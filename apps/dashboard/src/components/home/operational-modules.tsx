@@ -2,7 +2,7 @@
 
 import { Cpu, HelpCircle, PackageSearch, Truck, Zap } from "lucide-react";
 import Link from "next/link";
-import { getConfig } from "@/lib/runtime-config";
+import { docsSiteUrl } from "@/lib/runtime-config";
 
 const TOOLS = [
 	{
@@ -40,7 +40,7 @@ const TOOLS = [
 ];
 
 export function OperationalModules() {
-	const docsUrl = getConfig().docsUrl || "https://docs.ansa.so";
+	const docsUrl = docsSiteUrl();
 
 	return (
 		<div>

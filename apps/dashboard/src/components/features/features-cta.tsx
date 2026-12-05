@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { getConfig } from "@/lib/runtime-config";
+import { docsSiteUrl } from "@/lib/runtime-config";
 import { Button } from "../ui/button";
 import { Title } from "../ui/title";
 
 export function FeaturesCTA() {
-	const docsUrl = getConfig().docsUrl || "https://docs.ansa.so";
+	const docsUrl = docsSiteUrl();
 
 	return (
 		<footer className="bg-[#1A1A1A] text-[#F3F2EE] py-32 px-4 text-center border-t border-[#333] mt-32">

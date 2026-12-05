@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { BlogListPage } from "@/components/blog/blog-list-page";
 import { getAllPostsMeta, POSTS_PER_PAGE } from "@/lib/blog";
-import { getConfig } from "@/lib/runtime-config";
+import { siteUrl } from "@/lib/runtime-config";
 
-const BASE_URL = getConfig().dashboardUrl || "https://ansa.so";
+const BASE_URL = siteUrl();
 
 interface PageProps {
 	params: Promise<{ page: string }>;

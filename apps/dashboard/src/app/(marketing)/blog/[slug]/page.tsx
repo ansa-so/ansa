@@ -7,9 +7,9 @@ import { serialize } from "next-mdx-remote/serialize";
 import remarkGfm from "remark-gfm";
 import { MDXContent } from "@/components/blog/mdx-content";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
-import { getConfig } from "@/lib/runtime-config";
+import { siteUrl } from "@/lib/runtime-config";
 
-const BASE_URL = getConfig().dashboardUrl || "https://ansa.so";
+const BASE_URL = siteUrl();
 
 interface PageProps {
 	params: Promise<{ slug: string }>;

@@ -5,11 +5,11 @@ import { PostHogProvider } from "@/components/providers/posthog-provider";
 import { OrganizationSchema, WebSiteSchema } from "@/components/seo/structured-data";
 import { Toaster } from "@/components/ui/sonner";
 import { ConfigProvider } from "@/lib/config-context";
-import { readServerConfig } from "@/lib/runtime-config";
+import { readServerConfig, siteUrl } from "@/lib/runtime-config";
 import { ShopifyProvider } from "@/lib/shopify-context";
 import "./globals.css";
 
-const BASE_URL = readServerConfig().dashboardUrl;
+const BASE_URL = siteUrl();
 
 // const openSans = Open_Sans({ subsets: ["latin"], variable: "--font-sans" });
 // const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
