@@ -2,7 +2,7 @@
 
 import { ArrowRight, Filter } from "lucide-react";
 import Link from "next/link";
-import { getConfig } from "@/lib/runtime-config";
+import { docsSiteUrl } from "@/lib/runtime-config";
 import { Button } from "../ui/button";
 
 interface MarketplaceSidebarProps {
@@ -16,7 +16,7 @@ export function MarketplaceSidebar({
 	activeCategory,
 	setActiveCategory,
 }: MarketplaceSidebarProps) {
-	const docsUrl = getConfig().docsUrl || "https://docs.ansa.so";
+	const docsUrl = docsSiteUrl();
 	return (
 		<aside className="lg:col-span-3">
 			<div className="sticky top-32 space-y-8">

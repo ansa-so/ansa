@@ -1,7 +1,7 @@
 import { getAllPosts } from "@/lib/blog";
-import { getConfig } from "@/lib/runtime-config";
+import { siteUrl } from "@/lib/runtime-config";
 
-const BASE_URL = getConfig().dashboardUrl || "https://ansa.so";
+const BASE_URL = siteUrl();
 
 export async function GET() {
 	const posts = getAllPosts();

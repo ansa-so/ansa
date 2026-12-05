@@ -2,11 +2,11 @@
 
 import { ArrowRight, Zap } from "lucide-react";
 import Link from "next/link";
-import { getConfig } from "@/lib/runtime-config";
+import { docsSiteUrl } from "@/lib/runtime-config";
 import { Button } from "../ui/button";
 
 export function CtaSection() {
-	const docsUrl = getConfig().docsUrl || "https://docs.ansa.so";
+	const docsUrl = docsSiteUrl();
 
 	return (
 		<section className="text-center py-16 border-t border-[#D1D1D1]">

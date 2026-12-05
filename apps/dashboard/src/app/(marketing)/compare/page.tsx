@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbSchema } from "@/components/seo/structured-data";
 import { competitors } from "@/data/competitors";
-import { getConfig } from "@/lib/runtime-config";
+import { siteUrl } from "@/lib/runtime-config";
 
-const BASE_URL = getConfig().dashboardUrl || "https://ansa.so";
+const BASE_URL = siteUrl();
 
 export const metadata: Metadata = {
 	title: "Compare Ansa vs Competitors",

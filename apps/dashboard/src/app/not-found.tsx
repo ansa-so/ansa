@@ -15,13 +15,13 @@ import { LogoIcon } from "@/components/logo-icon";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { Title } from "@/components/ui/title";
-import { getConfig } from "@/lib/runtime-config";
+import { docsSiteUrl } from "@/lib/runtime-config";
 
 export default function NotFoundPage() {
 	// Fake technical data for the terminal look
 	const timestamp = new Date().toISOString();
 	const path = typeof window !== "undefined" ? window.location.pathname : "/unknown/path";
-	const docsUrl = getConfig().docsUrl || "https://docs.ansa.so";
+	const docsUrl = docsSiteUrl();
 
 	return (
 		<div className="min-h-screen bg-[#F3F2EE] text-[#1A1A1A] font-sans selection:bg-[#1A1A1A] selection:text-[#F3F2EE] overflow-x-hidden flex flex-col">

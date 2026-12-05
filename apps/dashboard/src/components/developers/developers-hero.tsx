@@ -3,11 +3,11 @@
 import { ArrowRight, Key, Terminal } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { getConfig } from "@/lib/runtime-config";
+import { docsSiteUrl } from "@/lib/runtime-config";
 import { Text } from "../ui/text";
 
 export function DevelopersHero() {
-	const docsUrl = getConfig().docsUrl || "https://docs.ansa.so";
+	const docsUrl = docsSiteUrl();
 	return (
 		<div className="flex flex-col justify-between h-full md:pr-12 lg:col-span-5">
 			<div>

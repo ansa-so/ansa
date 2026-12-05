@@ -4,9 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BreadcrumbSchema } from "@/components/seo/structured-data";
 import { getIntegration, integrationIds } from "@/data/integrations";
-import { getConfig } from "@/lib/runtime-config";
+import { siteUrl } from "@/lib/runtime-config";
 
-const BASE_URL = getConfig().dashboardUrl || "https://ansa.so";
+const BASE_URL = siteUrl();
 
 interface PageProps {
 	params: Promise<{ integration: string }>;

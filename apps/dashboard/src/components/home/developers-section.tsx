@@ -2,11 +2,11 @@
 
 import { Code2, Terminal, Webhook } from "lucide-react";
 import Link from "next/link";
-import { getConfig } from "@/lib/runtime-config";
+import { docsSiteUrl } from "@/lib/runtime-config";
 import { Button } from "../ui/button";
 
 export function DevelopersSection() {
-	const docsUrl = getConfig().docsUrl || "https://docs.ansa.so";
+	const docsUrl = docsSiteUrl();
 
 	return (
 		<section className="bg-[#1A1A1A] text-[#F3F2EE] border-b border-[#333]">

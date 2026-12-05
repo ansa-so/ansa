@@ -3,11 +3,11 @@
 import { Zap } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { getConfig } from "@/lib/runtime-config";
+import { docsSiteUrl } from "@/lib/runtime-config";
 import { Title } from "../ui/title";
 
 export function DevelopersCTA() {
-	const docsUrl = getConfig().docsUrl || "https://docs.ansa.so";
+	const docsUrl = docsSiteUrl();
 	return (
 		<section className="bg-[#1A1A1A] text-[#F3F2EE] py-32 text-center relative overflow-hidden">
 			<div className="relative z-10">

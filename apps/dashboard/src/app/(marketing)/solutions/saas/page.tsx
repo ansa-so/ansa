@@ -12,9 +12,9 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbSchema } from "@/components/seo/structured-data";
-import { getConfig } from "@/lib/runtime-config";
+import { docsSiteUrl, siteUrl } from "@/lib/runtime-config";
 
-const BASE_URL = getConfig().dashboardUrl || "https://ansa.so";
+const BASE_URL = siteUrl();
 
 export const metadata: Metadata = {
 	title: "AI Support for SaaS Companies",
@@ -101,7 +101,7 @@ const stats = [
 ];
 
 export default function SaaSPage() {
-	const docsUrl = getConfig().docsUrl || "https://docs.ansa.so";
+	const docsUrl = docsSiteUrl();
 
 	return (
 		<div className="min-h-screen bg-background text-foreground font-sans selection:bg-[#1A1A1A] selection:text-[#F3F2EE]">
