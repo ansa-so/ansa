@@ -6,6 +6,9 @@ client_id = "b175e95d60624d16c7d0ba4e2861f746"
 application_url = "https://ansa.so/dashboard"
 embedded = true
 
+[network_access]
+allowed_sources = ["https://api.ansa.so", "https://cdn.ansa.so", "wss://api.ansa.so"]
+
 [app_preferences]
 url = "https://api.ansa.so/integrations/shopify"
 
